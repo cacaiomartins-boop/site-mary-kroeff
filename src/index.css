@@ -1,0 +1,197 @@
+@import "tailwindcss";
+
+@theme {
+  --color-papel: #f6f1e7;
+  --color-creme: #fffcf5;
+  --color-areia: #ebe1cd;
+  --color-linha: #ded3bd;
+  --color-salvia: #dbe4d3;
+  --color-musgo: #56724f;
+  --color-folha: #8aa282;
+  --color-mata: #1f3d33;
+  --color-noite: #142a23;
+  --color-barro: #a4532f;
+  --color-pessego: #e3a888;
+  --color-tinta: #22302a;
+  --color-suave: #55625a;
+
+  --font-serif: "Newsreader Variable", Georgia, serif;
+  --font-sans: "Figtree Variable", system-ui, sans-serif;
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    font-family: var(--font-sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    line-height: 1.07;
+    letter-spacing: -0.012em;
+    text-wrap: balance;
+    color: var(--color-mata);
+  }
+  em { font-style: italic; }
+  p { text-wrap: pretty; }
+  ::selection { background: var(--color-salvia); color: var(--color-noite); }
+  :focus-visible { outline: 2px solid var(--color-barro); outline-offset: 3px; border-radius: 4px; }
+  section[id] { scroll-margin-top: 0; }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 82rem;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4.5vw, 56px);
+  }
+  .secao { position: relative; padding-block: clamp(72px, 12svh, 140px); }
+
+  @media (min-width: 1024px) and (min-height: 640px) {
+    .fit-section {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-block: 88px 40px;
+    }
+  }
+
+  /* chapéu: traço desenhado + texto */
+  .chapeu {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--color-barro);
+  }
+  .chapeu::before {
+    content: "";
+    width: 34px;
+    height: 1px;
+    background: currentColor;
+    opacity: 0.6;
+  }
+  .tom-escuro .chapeu { color: var(--color-pessego); }
+  .tom-escuro h1, .tom-escuro h2, .tom-escuro h3 { color: var(--color-creme); }
+
+  .titulo { font-size: clamp(2.25rem, min(4.6vw, 8svh), 4.25rem); }
+  .titulo em { color: var(--color-barro); }
+  .tom-escuro .titulo em { color: var(--color-pessego); }
+
+  .botao {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 50px;
+    padding: 12px 26px;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color 0.35s, color 0.35s, border-color 0.35s;
+  }
+  .botao svg { flex: none; }
+  .botao-cheio { background: var(--color-mata); color: var(--color-creme); }
+  .botao-cheio:hover { background: var(--color-noite); }
+  .botao-linha { border-color: color-mix(in srgb, var(--color-mata) 38%, transparent); color: var(--color-mata); }
+  .botao-linha:hover { background: color-mix(in srgb, var(--color-mata) 8%, transparent); border-color: var(--color-mata); }
+  .botao-claro { background: var(--color-creme); color: var(--color-mata); }
+  .botao-claro:hover { background: var(--color-salvia); }
+
+  .link-fio {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 600;
+    color: var(--color-mata);
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    padding-bottom: 3px;
+    transition: gap 0.3s;
+  }
+  .link-fio:hover { gap: 14px; }
+
+  .arco { border-radius: 999px 999px 24px 24px; }
+  .cartao {
+    background: var(--color-creme);
+    border: 1px solid var(--color-linha);
+    border-radius: 24px;
+  }
+
+  /* traços dos desenhos */
+  .traco {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  /* grão de papel */
+  .grao::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .26 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* abertura */
+  .abertura { display: none; }
+  html.intro .abertura { display: flex; }
+  html.intro body { overflow: hidden; }
+
+  /* título dividido em linhas pela animação: não corta acentos nem pernas das letras */
+  .linha-mask { padding-block: 0.1em; margin-block: -0.1em; padding-inline: 0.06em; margin-inline: -0.06em; }
+
+  .rolar-x {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .rolar-x::-webkit-scrollbar { display: none; }
+
+  .prosa p { margin: 0 0 1.2em; }
+  .prosa h2 { font-size: 1.85rem; margin: 1.8em 0 0.6em; }
+  .prosa ul { margin: 0 0 1.4em; padding: 0; list-style: none; }
+  .prosa li { position: relative; padding-left: 30px; margin-bottom: 0.7em; }
+  .prosa li::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 0.62em;
+    width: 13px;
+    height: 7px;
+    border-radius: 100% 0;
+    background: var(--color-folha);
+  }
+  .prosa a { text-decoration: underline; text-underline-offset: 3px; color: var(--color-mata); font-weight: 600; }
+}
+
+@keyframes flutuar { 0%, 100% { translate: 0 0; } 50% { translate: 0 -9px; } }
+@keyframes balancar { 0%, 100% { rotate: -1.6deg; } 50% { rotate: 1.8deg; } }
+@keyframes girar { to { rotate: 360deg; } }
+
+html.motion .flutua { animation: flutuar 7s ease-in-out infinite; }
+html.motion .balanca { animation: balancar 9s ease-in-out infinite; transform-origin: 50% 100%; }
+html.motion .gira { animation: girar 36s linear infinite; }

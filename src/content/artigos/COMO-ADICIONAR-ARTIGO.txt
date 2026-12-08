@@ -1,0 +1,16 @@
+COMO ADICIONAR UM ARTIGO NOVO
+
+1. Copie um dos arquivos .md desta pasta.
+2. Renomeie com o endereço que o artigo vai ter, sem acento e sem espaço.
+   Exemplo: dependencia-emocional.md  vira  /conteudos/dependencia-emocional
+3. No topo, entre os dois "---", troque:
+     titulo:    o título do artigo
+     descricao: uma frase de resumo (aparece no Google)
+     desenho:   broto, encontro, espiral, pedras, lua, lanterna, passos, passaros ou ondas
+     ordem:     número da posição (menor aparece primeiro)
+4. Escreva o texto abaixo. Deixe uma linha em branco entre os parágrafos.
+     ## Subtítulo
+     - item de lista
+     **negrito**
+     [texto do link](https://endereco)
+5. Rode o deploy.bat. O artigo entra sozinho na página Conteúdos.
