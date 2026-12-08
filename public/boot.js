@@ -1,9 +1,9 @@
 // Decide, antes de a página aparecer, se haverá animação e abertura.
+// As animações ficam sempre ligadas, mesmo com os efeitos do Windows/celular
+// desligados. Para ver o site parado, abrir com ?motion=0 no fim do endereço.
 (function () {
   var d = document.documentElement;
-  var forcar = /[?&]motion=1/.test(location.search);
-  var reduzir = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduzir && !forcar) return;
+  if (/[?&]motion=0/.test(location.search)) return;
   d.classList.add("motion");
   var visto = false;
   try { visto = !!sessionStorage.getItem("mk_intro"); } catch (e) {}
